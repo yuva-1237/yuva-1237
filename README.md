@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=yuva-1237&label=PROFILE%20VIEWS&color=FF8A3D&style=flat-square" alt="Profile views" />
+  <img src="https://komarev.com/ghpvc/?username=yuva-1237&label=PROFILE%20VIEWS&color=22D3EE&style=flat-square" alt="Profile views" />
 </p>
 
 <p align="center">

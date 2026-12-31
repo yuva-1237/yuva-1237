@@ -27,11 +27,11 @@ STATIC = os.environ.get("STATIC") == "1"
 OUT.mkdir(exist_ok=True)
 ICONS = json.loads((ROOT / "icons.json").read_text(encoding="utf-8"))
 
-# ─────────── palette: charcoal + tangerine / butter / sage / blush ───────────
-BG, BG2, LINE = "#0F1012", "#17191C", "#26292E"
-TEXT, MUTE, DIM, INK = "#F3EEE6", "#A29C94", "#5E5A55", "#16130F"
-TANG, BUTTER, SAGE, BLUSH = "#FF8A3D", "#FFD45C", "#8FD694", "#FF9EB1"
-HEAT = ["#1C1E22", "#2E4429", "#4C7A38", "#8FD694", "#FFD45C", "#FF8A3D"]
+# ─────────── palette: midnight obsidian + cyan / violet / emerald / neon rose ───────────
+BG, BG2, LINE = "#07090F", "#0E1320", "#1E273A"
+TEXT, MUTE, DIM, INK = "#F1F5F9", "#94A3B8", "#64748B", "#070A12"
+TANG, BUTTER, SAGE, BLUSH = "#22D3EE", "#A78BFA", "#34D399", "#F472B6"
+HEAT = ["#141A29", "#1E3A5F", "#0E7490", "#22D3EE", "#A78BFA", "#F472B6"]
 
 FONT_FILES = {
     "b5": ("Brico", "bricolage-grotesque-latin-500-normal.woff", 500, "normal"),
@@ -300,7 +300,7 @@ def header(st):
         a = -90 + k * 360 / 52
         lvl = 0 if v == 0 else min(5, 1 + int(v / mx * 4.999))
         halo += (f'<g transform="rotate({a:.2f} {cx} {cy})"><rect class="bar" x="{cx + R + 20}" y="{cy - 4}" width="{8 + 30 * v / mx:.1f}" height="8" rx="3" '
-                 f'fill="{HEAT[lvl] if lvl else "#2A2D32"}" style="animation-delay:{.6 + k * .02:.2f}s"/></g>')
+                 f'fill="{HEAT[lvl] if lvl else "#1B2335"}" style="animation-delay:{.6 + k * .02:.2f}s"/></g>')
     orbit_icons = ["python", "react", "typescript", "fastapi", "docker", "postgresql", "langchain", "googlegemini"]
     RO = R + 82
     orb = ""
@@ -462,9 +462,9 @@ def stack():
                  f'<ellipse cx="-11" cy="-16" rx="13" ry="7" fill="#fff" opacity=".75" transform="rotate(-30 -11 -16)"/>'
                  f'<circle cx="12" cy="-20" r="2.2" fill="#fff" opacity=".8"/></g>')
     defs += (f'<radialGradient id="ball" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/>'
-             f'<stop offset=".55" stop-color="#F4EFE6"/><stop offset=".85" stop-color="#D9D1C4"/><stop offset="1" stop-color="#B7AD9E"/></radialGradient>'
+             f'<stop offset=".55" stop-color="#EEF2FF"/><stop offset=".85" stop-color="#CBD5E1"/><stop offset="1" stop-color="#94A3B8"/></radialGradient>'
              f'<radialGradient id="rim" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#000" stop-opacity="0"/>'
-             f'<stop offset="1" stop-color="#5A5145" stop-opacity=".35"/></radialGradient>'
+             f'<stop offset="1" stop-color="#334155" stop-opacity=".35"/></radialGradient>'
              '</defs>')
     cx, RX, RY = 640, 520, 38
     S = 36
@@ -511,7 +511,7 @@ def stats_card(st):
     score = min(100, st["commits"] / 10 + st["stars"] * 1.5 + st["prs"] * 2 + st["followers"] * .4 + st["contributed"] * 2)
     grade = "S" if score >= 95 else "A+" if score >= 80 else "A" if score >= 65 else "A-" if score >= 50 else "B+" if score >= 35 else "B"
     rows = [("Stars", st["stars"], BUTTER), ("Commits", st["commits"], TANG), ("PRs", st["prs"], SAGE),
-            ("Issues", st["issues"], BLUSH), ("Contrib.", st["contributed"], "#C9B8FF")]
+            ("Issues", st["issues"], BLUSH), ("Contrib.", st["contributed"], "#38BDF8")]
     body = card(W, H, f"{NAME}’s GitHub Stats")
     mxl = max(math.log10(v + 1) for _, v, _ in rows) or 1
     base = 312
@@ -658,8 +658,8 @@ def contrib(st):
                f'<path d="M{gx + 9} {ry + 34}l-10 8v8M{gx + 9} {ry + 34}l10 8v8" stroke="{TANG}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" class="claw"/>'
                f'<rect x="{gx + 1}" y="{ry + 40}" width="16" height="16" rx="4" fill="{SAGE}" class="held"/></g>'
                f'<circle cx="{gx + 9}" cy="{ry - 3}" r="3" fill="{TANG}" class="blink"/></g>')
-    sweep = (f'<defs><mask id="cm"><g fill="#fff">{mask}</g></mask><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#FFF6D6" stop-opacity="0"/>'
-             f'<stop offset=".5" stop-color="#FFF6D6" stop-opacity=".8"/><stop offset="1" stop-color="#FFF6D6" stop-opacity="0"/></linearGradient></defs>'
+    sweep = (f'<defs><mask id="cm"><g fill="#fff">{mask}</g></mask><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#CFFAFE" stop-opacity="0"/>'
+             f'<stop offset=".5" stop-color="#CFFAFE" stop-opacity=".85"/><stop offset="1" stop-color="#CFFAFE" stop-opacity="0"/></linearGradient></defs>'
              f'<g mask="url(#cm)"><rect class="sweep" x="{gx - 160}" y="{gy}" width="160" height="{gh}" fill="url(#sw)"/></g>')
     call = ""
     if bxy and days[busiest][1]:
@@ -714,7 +714,7 @@ def activity(st):
     for i in range(len(pts) - 1):
         (xa, ya), (xb, yb) = pts[i], pts[i + 1]
         hgt = (vals[i] + vals[i + 1]) / 2 / mx
-        col = (shade(BUTTER, .35 + .65 * hgt) if hgt < .5 else shade(TANG, .6 + .4 * hgt)) if hgt > 0 else "#24272B"
+        col = (shade(BUTTER, .35 + .65 * hgt) if hgt < .5 else shade(TANG, .6 + .4 * hgt)) if hgt > 0 else "#141B2B"
         roofs += f'<path d="{poly([(xa, ya), (xb, yb), (xb + dx, yb + dy), (xa + dx, ya + dy)])}" fill="{col}" stroke="{BG}" stroke-width=".6"/>'
     front = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + f"L{x1} {y1}L{x0} {y1}Z"
     side = poly([pts[-1], (pts[-1][0] + dx, pts[-1][1] + dy), (x1 + dx, y1 + dy), (x1, y1)])
@@ -763,8 +763,8 @@ def trophies(st):
                f'<path d="M{cx - 6:.0f} 186h12l4 26h-20z" fill="url(#m{k})"/>'
                f'<ellipse cx="{cx:.0f}" cy="214" rx="24" ry="6" fill="url(#m{k})"/>'
                f'<text x="{cx:.0f}" y="{152}" text-anchor="middle" class="b" font-weight="800" font-size="{15 if len(r) > 2 else 19}" fill="{lo}" opacity=".9">{r}</text></g>'
-               f'<path d="M{cx - 52:.0f} 232h104v50h-104z" fill="{BG2}"/><path d="M{cx - 52:.0f} 232l14 -12h104l-14 12z" fill="#22252A"/>'
-               f'<path d="M{cx + 52:.0f} 232l14 -12v50l-14 12z" fill="#121315"/>'
+               f'<path d="M{cx - 52:.0f} 232h104v50h-104z" fill="{BG2}"/><path d="M{cx - 52:.0f} 232l14 -12h104l-14 12z" fill="#151C2C"/>'
+               f'<path d="M{cx + 52:.0f} 232l14 -12v50l-14 12z" fill="#090D16"/>'
                f'<text x="{cx:.0f}" y="252" text-anchor="middle" class="b" font-weight="700" font-size="14" fill="{TEXT}">{name}</text>'
                f'<text x="{cx:.0f}" y="272" text-anchor="middle" class="m" font-size="12" fill="{mid}">{v:,}{" yrs" if name == "Experience" else ""}</text>'
                f'<rect x="{cx - 40:.0f}" y="306" width="80" height="4" rx="2" fill="{LINE}"/>'
@@ -804,7 +804,7 @@ def achievements(achs, sample):
     off = (W - 64 - w * n) / 2
     for k, (slug, tier) in enumerate(achs[:8]):
         cx, cy = 32 + off + w * k + w / 2, 158
-        rc = {2: "#C98A5B", 3: "#D6D2CB", 4: BUTTER}.get(min(tier, 4), LINE)
+        rc = {2: "#C98A5B", 3: "#CBD5E1", 4: BUTTER}.get(min(tier, 4), LINE)
         hx = lambda r: "M" + "L".join(f"{cx + r * math.cos(math.radians(a - 90)):.1f} {cy + r * math.sin(math.radians(a - 90)):.1f}" for a in range(0, 360, 60)) + "Z"
         b = (f'<path d="{hx(62)}" fill="{BG2}" stroke="{rc}" stroke-width="{3 if tier > 1 else 1.5}" stroke-linejoin="round"/>'
              f'<path d="{hx(50)}" stroke="{LINE}" stroke-dasharray="3 4"/>{glyph(slug, cx, cy, [TANG, BUTTER, SAGE, BLUSH][k % 4])}')
